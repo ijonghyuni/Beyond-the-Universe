@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond the Universe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 앱 컨테이너 (모바일 비율 고정) -->
+    <div class="app-container">
+        <!-- 별 배경 -->
+        <div class="stars-container">
+            <div class="stars stars-small"></div>
+            <div class="stars stars-medium"></div>
+            <div class="stars stars-large"></div>
+        </div>
+
+        <!-- 메인 화면 -->
+    <div id="main-screen" class="screen active">
+        <div class="main-content">
+            <h1 class="title">
+                <span class="title-beyond">BEYOND</span>
+                <span class="title-the">THE</span>
+                <span class="title-universe">UNIVERSE</span>
+            </h1>
+            <p class="subtitle">우주의 끝을 향한 여정</p>
+            <button id="start-btn" class="start-button">
+                <span class="btn-text">START JOURNEY</span>
+                <span class="btn-glow"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 게임 화면 -->
+    <div id="game-screen" class="screen">
+        <!-- 부스터팩 아이템 -->
+        <div id="booster-pack" class="booster-pack hidden">
+            <img src="images/BoosterPack.png" alt="Booster Pack">
+        </div>
+        
+        <!-- 부스트 상태 표시 -->
+        <div id="boost-indicator" class="boost-indicator hidden">
+            <span class="boost-text">🚀 BOOST x10</span>
+            <div class="boost-timer-bar">
+                <div class="boost-timer-fill" id="boost-timer-fill"></div>
+            </div>
+        </div>
+        
+        <div class="game-container">
+            <!-- 거리 표시 -->
+            <div class="distance-display">
+                <div class="distance-label">지구로부터 거리</div>
+                <div class="distance-value">
+                    <span id="distance-number">0</span>
+                    <span class="distance-unit">km</span>
+                </div>
+            </div>
+
+            <!-- 우주선 섹션 -->
+            <div class="spaceship-section">
+                <!-- 일반 트레일 (초록색) -->
+                <div class="trail-container">
+                    <div class="trail-line trail-1"></div>
+                    <div class="trail-line trail-2"></div>
+                    <div class="trail-line trail-3"></div>
+                    <div class="trail-line trail-4"></div>
+                    <div class="trail-line trail-5"></div>
+                </div>
+                <!-- 부스트 트레일 (빨간색, 9줄) -->
+                <div class="boost-trail-container" id="boost-trail">
+                    <div class="boost-trail-line boost-trail-1"></div>
+                    <div class="boost-trail-line boost-trail-2"></div>
+                    <div class="boost-trail-line boost-trail-3"></div>
+                    <div class="boost-trail-line boost-trail-4"></div>
+                    <div class="boost-trail-line boost-trail-5"></div>
+                    <div class="boost-trail-line boost-trail-6"></div>
+                    <div class="boost-trail-line boost-trail-7"></div>
+                    <div class="boost-trail-line boost-trail-8"></div>
+                    <div class="boost-trail-line boost-trail-9"></div>
+                </div>
+                <div class="spaceship-wrapper">
+                    <img src="images/SpaceShip.png" alt="Spaceship" class="spaceship-img" id="spaceship">
+                    <div class="engine-glow"></div>
+                </div>
+            </div>
+
+            <!-- 방문지 표시 -->
+            <div class="destination-display">
+                <div class="destination-info">
+                    <span class="destination-label">LAST</span>
+                    <span class="destination-name" id="last-destination">지구</span>
+                </div>
+                <div class="destination-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+                <div class="destination-info">
+                    <span class="destination-label">NEXT</span>
+                    <span class="destination-name" id="next-destination">달</span>
+                </div>
+            </div>
+
+            <!-- 타이머 -->
+            <div class="timer-section">
+                <div class="timer-label">여행 시간</div>
+                <div class="timer-value" id="elapsed-timer">00:00:00</div>
+            </div>
+
+            <!-- 진행률 바 -->
+            <div class="progress-section">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-labels">
+                    <span id="progress-from">지구</span>
+                    <span id="progress-to">달</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- 천체 도착 모달 -->
+        <div id="arrival-modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" id="modal-close">&times;</button>
+                <div class="modal-body">
+                    <div class="celestial-image-container">
+                        <img src="" alt="" id="celestial-image" class="celestial-image">
+                    </div>
+                    <div class="celestial-info">
+                        <h2 class="celestial-name" id="celestial-name"></h2>
+                        <div class="arrival-badge">ARRIVED!</div>
+                        <p class="celestial-fact" id="celestial-fact"></p>
+                        <div class="celestial-distance">
+                            <span class="distance-traveled-label">DISTANCE TRAVELED</span>
+                            <span class="distance-traveled-value" id="distance-traveled"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><!-- end app-container -->
+
+    <script src="game.js"></script>
+</body>
+</html>
+
